@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Benim Hakkımda Form</title>
+</head>
+<body>
+<h2>Benim hakkında tahminler yap!</h2>
+<form id="myForm">
+  1. En sevdiğim renk: <input name="color"><br>
+  2. En sevdiğim yemek: <input name="food"><br>
+  3. En sevdiğim sayı: <input name="number"><br>
+  <button type="submit">Gönder</button>
+</form>
+<p id="result"></p>
+
+<script>
+document.getElementById('myForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    let color = this.color.value;
+    let food = this.food.value;
+    let number = this.number.value;
+
+    let score = 0;
+    if(color.toLowerCase() === 'yeşil') score++;
+    if(food.toLowerCase() === 'pizza') score++;
+    if(number === '7') score++;
+
+    document.getElementById('result').innerText = 'Puanın: ' + score + '/3';
+
+    console.log(`Gelen cevaplar: Renk=${color}, Yemek=${food}, Sayı=${number}`);
+});
+</script>
+</body>
+</html>
+
